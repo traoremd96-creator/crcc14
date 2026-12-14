@@ -789,7 +789,19 @@ def avert_ajouter():
 def avert_supprimer(id):
     if not is_admin(): return redirect('/login')
     conn = sqlite3.connect('employes.db'); conn.execute("DELETE FROM avertissements WHERE id=?", (id,)); conn.commit(); conn.close(); return redirect('/avertissements')
-
+@app.route('/liste-administration')
+def liste_administration():
+    if not is_admin():
+        return redirect('/')
+    conn = sqlite3.connect('employes.db')
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute('SELECT nom, prenom, fonction, telephone, photo, dossier, statut FROM employes').fetchall()
+    conn.close()
+    html = '<h2>Liste Administration</h2><table border=1><tr><th>Nom</th><th>Prenom</th><th>Fonction</th><th>Telephone</th><th>Photo</th><th>Dossiers</th><th>Statut</th></tr>'
+    for r in rows:
+        html += f"<tr><td>{r['nom']}</td><td>{r['prenom']}</td><td>{r['fonction']}</td><td>{r['telephone']}</td><td>{r['photo']}</td><td>{r['dossier']}</td><td>{r['statut']}</td></tr>"
+    html += '</table>'
+    return html
 if __name__ == '__main__':
     import os
     port = int(os.environ.get('PORT', 5000))
