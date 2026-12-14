@@ -135,7 +135,20 @@ PRINT_PAYSAGE = '''
 @media print{ .no-print{ display:none !important; } html, body{ background:white !important; margin:0 !important; padding:0 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .fiche{ border:1.5px solid #000 !important; margin:0 auto !important; padding:14px 18px !important; max-width:100% !important; width:100% !important; box-shadow:none !important; page-break-inside:avoid !important; break-inside:avoid !important; } table th{ padding:7px !important; font-size:11px !important; } table td{ padding:6px 7px !important; font-size:11.5px !important; } .header{ padding-bottom:6px !important; } .header h1{ font-size:24px !important; margin:0 !important; } .titre{ padding:8px !important; font-size:15px !important; margin:10px 0 !important; } .barre{ display:none !important; } .valide-print{ background:#dcfce7 !important; color:#166534 !important; } .expire-print{ background:#fee2e2 !important; color:#991b1b !important; } }
 '''
 STYLE = '''
-<style>
+<style>body::before{
+content:"";
+position:fixed;
+top:50%; left:50%;
+transform:translate(-50%,-50%);
+width:550px; height:550px;
+background-image:url('https://raw.githubusercontent.com/traoremd96-creator/crcc14/main/WhatsApp%20Image%202026-12-14%20at%2015.45.05.jpeg');
+background-size:contain;
+background-repeat:no-repeat;
+background-position:center;
+opacity:0.08;
+z-index:-1;
+pointer-events:none;
+}
 *{box-sizing:border-box; font-family:'Segoe UI',Arial}
 body{background:#eef3fb; margin:0}
 .topbar{background:#0d47a1; color:white; padding:14px 20px; display:flex; justify-content:space-between; align-items:center}
