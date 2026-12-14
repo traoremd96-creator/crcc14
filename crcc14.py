@@ -9,7 +9,23 @@ PASSWORD = 'crcc14'
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-def init_db():
+def generer_matricule():
+  
+    conn = sqlite3.connect('employes.db')
+    cur = conn.cursor()
+    cur.execute("SELECT matricule FROM employes")
+    nums = []
+    for (m,) in cur.fetchall():
+        if m and m.startswith('CRCC-'):
+            try:
+                nums.append(int(m.split('-')[1]))
+            except:
+                pass
+    conn.close()
+    n = max(nums)+1 if nums else 1
+    return f"CRCC-{n:03d}"
+
+ def init_db():
     conn = sqlite3.connect('employes.db')
     conn.execute('''CREATE TABLE IF NOT EXISTS employes
                  (id INTEGER PRIMARY KEY, nom TEXT, prenom TEXT, poste TEXT,
@@ -707,7 +723,7 @@ def ajouter():
     if not is_admin(): return redirect('/login')
     photo = save_file(request.files.get('photo')); dossier = save_file(request.files.get('dossier')); bv = get_base_vie(request.form)
     if not bv: bv = 'Conakry'
-    conn = sqlite3.connect('employes.db'); conn.execute("INSERT INTO employes (nom, prenom, poste, telephone, salaire, base_vie, photo, dossier, matricule, statut) VALUES (?,?,?,?,?,?,?,?,?,?)", (request.form['nom'], request.form['prenom'], request.form['poste'], request.form['telephone'], request.form['salaire'], bv, photo, dossier, request.form.get('matricule',''), '✅ Actif')); conn.commit(); conn.close(); return redirect('/')
+    conn = sqlite3.connect('employes.db'); conn.execute("INSERT INTO employes (nom, prenom, poste, telephone, salaire, base_vie, photo, dossier, matricule, statut) VALUES (?,?,?,?,?,?,?,?,?,?)", (request.form['nom'], request.form['prenom'], request.form['poste'], request.form['telephone'], request.form['salaire'], bv, photo, dossier, generer_matricule(),''), '✅ Actif')); conn.commit(); conn.close(); return redirect('/')
 @app.route('/modifier/<int:id>', methods=['GET','POST'])
 def modifier(id):
     if not is_admin(): return redirect('/login')
