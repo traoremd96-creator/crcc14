@@ -16,7 +16,7 @@ def generer_matricule():
     cur.execute("SELECT matricule FROM employes")
     nums = []
     for (m,) in cur.fetchall():
-        if m and m.startswith('CRCC-'):
+      if m and m.startswith('CRCC-'):
             try:
                 nums.append(int(m.split('-')[1]))
             except:
@@ -24,7 +24,7 @@ def generer_matricule():
     conn.close()
     n = max(nums)+1 if nums else 1
     return f"CRCC-{n:03d}"
-  def init_db():
+def init_db():
     conn = sqlite3.connect('employes.db')
     conn.execute('''CREATE TABLE IF NOT EXISTS employes
                  (id INTEGER PRIMARY KEY, nom TEXT, prenom TEXT, poste TEXT,
