@@ -24,8 +24,7 @@ def generer_matricule():
     conn.close()
     n = max(nums)+1 if nums else 1
     return f"CRCC-{n:03d}"
-
- def init_db():
+  def init_db():
     conn = sqlite3.connect('employes.db')
     conn.execute('''CREATE TABLE IF NOT EXISTS employes
                  (id INTEGER PRIMARY KEY, nom TEXT, prenom TEXT, poste TEXT,
