@@ -731,9 +731,10 @@ def export_excel():
     for e in employes: writer.writerow(list(e) + [nb_avert.get(e[0]+' '+e[1], 0)])
     fname = f"Employes_CRCC14_{base_vie_filtre}.csv" if base_vie_filtre else "Employes_CRCC14.csv"
     return Response(output.getvalue(), mimetype='application/vnd.ms-excel', headers={'Content-Disposition':f'attachment; filename={fname}'})
-@app.route('/ajouter', methods=['POST'])
+@app.route('/ajouter', methods=['GET', 'POST'])
 def ajouter():
     if not is_admin(): return redirect('/login')
+    if request.method == 'GET': return redirect('/')
     photo = save_file(request.files.get('photo')); dossier = save_file(request.files.get('dossier')); bv = get_base_vie(request.form)
     if not bv: bv = 'Conakry'
     conn = sqlite3.connect('employes.db'); conn.execute("INSERT INTO employes (nom, prenom, poste, telephone, salaire, base_vie, photo, dossier, matricule, statut) VALUES (?,?,?,?,?,?,?,?,?,?)", (request.form['nom'], request.form['prenom'], request.form['poste'], request.form['telephone'], request.form['salaire'], bv, photo, dossier, generer_matricule(), '✅ Actif')); conn.commit(); conn.close(); return redirect('/')
