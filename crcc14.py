@@ -736,7 +736,7 @@ def ajouter():
     if not is_admin(): return redirect('/login')
     photo = save_file(request.files.get('photo')); dossier = save_file(request.files.get('dossier')); bv = get_base_vie(request.form)
     if not bv: bv = 'Conakry'
-    conn = sqlite3.connect('employes.db'); conn.execute("INSERT INTO employes (nom, prenom, poste, telephone, salaire, base_vie, photo, dossier, matricule, statut) VALUES (?,?,?,?,?,?,?,?,?,?)", (request.form['nom'], request.form['prenom'], request.form['poste'], request.form['telephone'], request.form['salaire'], bv, photo, dossier, generer_matricule(),''), '✅ Actif')); conn.commit(); conn.close(); return redirect('/')
+    conn = sqlite3.connect('employes.db'); conn.execute("INSERT INTO employes (nom, prenom, poste, telephone, salaire, base_vie, photo, dossier, matricule, statut) VALUES (?,?,?,?,?,?,?,?,?,?)", (request.form['nom'], request.form['prenom'], request.form['poste'], request.form['telephone'], request.form['salaire'], bv, photo, dossier, generer_matricule(), '✅ Actif')); conn.commit(); conn.close(); return redirect('/')
 @app.route('/modifier/<int:id>', methods=['GET','POST'])
 def modifier(id):
     if not is_admin(): return redirect('/login')
