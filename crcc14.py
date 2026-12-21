@@ -47,7 +47,7 @@ def init_db():
                   date_publication TEXT, date_limite TEXT, budget TEXT, description TEXT, dossier TEXT, statut_manuel TEXT)''')
     for col in ["photo TEXT","dossier TEXT","matricule TEXT","statut TEXT","motif_licenciement TEXT","date_licenciement TEXT"]:
         try: conn.execute(f"ALTER TABLE employes ADD COLUMN IF NOT EXISTS {col}")
-        except: pass
+        except: pass 
     try: conn.execute("ALTER TABLE permissions ADD COLUMN IF NOT EXISTS date_retour_reel TEXT")
     except: pass
     try: conn.execute("ALTER TABLE permissions ADD COLUMN IF NOT EXISTS statut TEXT")
