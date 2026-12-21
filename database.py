@@ -1,44 +1,74 @@
 import os
+import psycopg2
+import psycopg2.extras
+
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
-if DATABASE_URL:
-    import psycopg2
+class CursorWrapper:
+    def __init__(self, cur):
+        self._cur = cur
 
-    class CursorWrapper:
-        def __init__(self, cur):
-            self.cur = cur
-        def execute(self, sql, params=()):
-            sql = sql.replace("INTEGER PRIMARY KEY", "SERIAL PRIMARY KEY")
-            sql = sql.replace("AUTOINCREMENT", "")
+    def execute(self, sql, params=None):
+        if params is not None:
             sql = sql.replace("?", "%s")
-            self.cur.execute(sql, params)
-            return self
-        def fetchall(self):
-            return self.cur.fetchall()
-        def fetchone(self):
-            return self.cur.fetchone()
+            return self._cur.execute(sql, params)
+        sql = sql.replace("?", "%s")
+        return self._cur.execute(sql)
 
-    class ConnWrapper:
-        def __init__(self, conn):
-             self.conn = conn
-             self._conn = conn
-            def cursor(self):
-                   return CursorWrapper(self._conn.cursor())
-        def execute(self, sql, params=()):
-            cur = self.conn.cursor()
-            w = CursorWrapper(cur)
-            w.execute(sql, params)
-            return w
-        def commit(self):
-            self.conn.commit()
-        def close(self):
-            self.conn.close()
+    def executemany(self, sql, seq):
+        sql = sql.replace("?", "%s")
+        return self._cur.executemany(sql, seq)
 
-    def connect(path=None):
-        conn = psycopg2.connect(DATABASE_URL)
-        return ConnWrapper(conn)
+    def fetchone(self):
+        return self._cur.fetchone()
 
-else:
-    import sqlite3 as _sqlite3
-    def connect(path=None):
-        return _sqlite3.connect("employes.db")
+    def fetchall(self):
+        return self._cur.fetchall()
+
+    def fetchmany(self, size=None):
+        return self._cur.fetchmany(size)
+
+    def close(self):
+        return self._cur.close()
+
+    @property
+    def lastrowid(self):
+        return None
+
+    @property
+    def rowcount(self):
+        return self._cur.rowcount
+
+class ConnWrapper:
+    def __init__(self, conn):
+        self._conn = conn
+        self.row_factory = None
+
+    def cursor(self):
+        cur = self._conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        return CursorWrapper(cur)
+
+    def execute(self, sql, params=None):
+        cur = self.cursor()
+        cur.execute(sql, params)
+        return cur
+
+    def executemany(self, sql, seq):
+        cur = self.cursor()
+        cur.executemany(sql, seq)
+        return cur
+
+    def commit(self):
+        return self._conn.commit()
+
+    def rollback(self):
+        return self._conn.rollback()
+
+    def close(self):
+        return self._conn.close()
+
+def connect(path=None):
+    conn = psycopg2.connect(DATABASE_URL)
+    return ConnWrapper(conn)
+
+Row = dict
