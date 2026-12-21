@@ -45,7 +45,7 @@ class ConnWrapper:
         self.row_factory = None
 
     def cursor(self):
-        cur = self._conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        cur = self._conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
         return CursorWrapper(cur)
 
     def execute(self, sql, params=None):
