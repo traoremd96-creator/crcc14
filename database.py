@@ -20,7 +20,10 @@ if DATABASE_URL:
 
     class ConnWrapper:
         def __init__(self, conn):
-            self.conn = conn
+             self.conn = conn
+             self._conn = conn
+            def cursor(self):
+        return CursorWrapper(self._conn.cursor())
         def execute(self, sql, params=()):
             cur = self.conn.cursor()
             w = CursorWrapper(cur)
