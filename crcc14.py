@@ -52,7 +52,7 @@ def init_db():
     except: pass
     try: conn.execute("ALTER TABLE permissions ADD COLUMN IF NOT EXISTS statut TEXT")
     except: pass
-    for tbl, col in [("recruts","date_recrutement TEXT"),("recruts","cv TEXT"),("recruts","dossier TEXT"),("recruts","date_naissance TEXT"),("recruts","adresse TEXT"),("recruts","statut TEXT"),("bloc_notes","reponse TEXT"),("appels_offre","dossier TEXT"),("appels_offre","statut_annuel TEXT"), ("recruts","observations TEXT")]:
+    for tbl, col in [("recruts","date_recrutement TEXT"),("recruts","cv TEXT"),("recruts","dossier TEXT"),("recruts","date_naissance TEXT"),("recruts","adresse TEXT"),("recruts","statut TEXT"),("bloc_notes","reponse TEXT"),("appels_offre","dossier TEXT"),("appels_offre","statut_annuel TEXT"), ("recruts","observations TEXT"), ("recruts","photo TEXT")]:
       
         try: conn.execute(f"ALTER TABLE {tbl} ADD COLUMN IF NOT EXISTS {col}")
         except: pass
