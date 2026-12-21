@@ -1,5 +1,5 @@
 from flask import Flask, render_template_string, request, redirect, session, Response, send_from_directory
-import sqlite3, csv, io, os
+import database as sqlite3, csv, io, os
 from werkzeug.utils import secure_filename
 from datetime import datetime, date
 
@@ -11,7 +11,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def generer_matricule():
   
-    conn = sqlite3.connect('employes.db')
+   conn = database.connect('employes.db')
     cur = conn.cursor()
     cur.execute("SELECT matricule FROM employes")
     nums = []
