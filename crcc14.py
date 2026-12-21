@@ -46,14 +46,14 @@ def init_db():
                  (id INTEGER PRIMARY KEY, titre TEXT, numero TEXT, categorie TEXT, base_vie TEXT,
                   date_publication TEXT, date_limite TEXT, budget TEXT, description TEXT, dossier TEXT, statut_manuel TEXT)''')
     for col in ["photo TEXT","dossier TEXT","matricule TEXT","statut TEXT","motif_licenciement TEXT","date_licenciement TEXT"]:
-        try: conn.execute(f"ALTER TABLE employes ADD COLUMN {col}")
+        try: conn.execute(f"ALTER TABLE employes ADD COLUMN IF NOT EXISTS {col}")
         except: pass
-    try: conn.execute("ALTER TABLE permissions ADD COLUMN date_retour_reel TEXT")
+    try: conn.execute("ALTER TABLE permissions ADD COLUMN IF NOT EXISTS date_retour_reel TEXT")
     except: pass
-    try: conn.execute("ALTER TABLE permissions ADD COLUMN statut TEXT")
+    try: conn.execute("ALTER TABLE permissions ADD COLUMN IF NOT EXISTS statut TEXT")
     except: pass
     for tbl, col in [("recruts","date_recrutement TEXT"),("recruts","cv TEXT"),("recruts","dossier TEXT"),("recruts","date_naissance TEXT"),("recruts","adresse TEXT"),("recruts","statut TEXT"),("bloc_notes","reponse TEXT"),("appels_offre","dossier TEXT"),("appels_offre","statut_annuel TEXT")]:
-        try: conn.execute(f"ALTER TABLE {tbl} ADD COLUMN {col}")
+        try: conn.execute(f"ALTER TABLE {tbl} ADD COLUMN IF NOT EXISTS {col}")
         except: pass
     conn.commit(); conn.close()
 
