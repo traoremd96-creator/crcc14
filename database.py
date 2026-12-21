@@ -23,7 +23,7 @@ if DATABASE_URL:
              self.conn = conn
              self._conn = conn
             def cursor(self):
-        return CursorWrapper(self._conn.cursor())
+                   return CursorWrapper(self._conn.cursor())
         def execute(self, sql, params=()):
             cur = self.conn.cursor()
             w = CursorWrapper(cur)
