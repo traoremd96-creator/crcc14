@@ -645,7 +645,7 @@ def apercu_employes():
     if filtre_statut == 'Licencié': query += " AND statut LIKE ?"; params.append('%Licencié%')
     elif filtre_statut == 'Actif': query += " AND (statut IS NULL OR statut='' OR statut LIKE '%Actif%')"
     query += " ORDER BY nom"; employes = conn.execute(query, params).fetchall()
-     nb_licencies = sum(1 for e in employes if is_licencie(e)); nb_actifs = len(employes) - nb_licencies; total_salaire = sum(float(str(e[5] or '0').replace(' ', '').replace(',', '.')) if str(e[5] or '0').strip().lower() not in ('', 'none', 'null') else 0 for e in employes); conn.close()
+    nb_licencies = sum(1 for e in employes if is_licencie(e)); nb_actifs = len(employes) - nb_licencies; total_salaire = sum(float(str(e[5] or '0').replace(' ', '').replace(',', '.')) if str(e[5] or '0').strip().lower() not in ('', 'none', 'null') else 0 for e in employes); conn.close()
     return render_template_string(PAGE_APERCU_EMPLOYES, employes=employes, total=len(employes), total_salaire=total_salaire, base_vie_filtre=base_vie_filtre, filtre_statut=filtre_statut, nb_actifs=nb_actifs, nb_licencies=nb_licencies, is_licencie=is_licencie)
 # ===== BLOC-NOTE =====
 @app.route('/bloc-note')
