@@ -11,8 +11,8 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def generer_matricule():
   
-   conn = sqlite3.connect('employes.db')
-   cur = conn.cursor()
+    conn = sqlite3.connect('employes.db')
+    cur = conn.cursor()
     cur.execute("SELECT matricule FROM employes")
     nums = []
     for (m,) in cur.fetchall():
