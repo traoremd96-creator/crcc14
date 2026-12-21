@@ -531,7 +531,14 @@ def index():
     nb_appels_expires = sum(1 for a in appels_all if 'EXPIRÉ' in statut_appel(a[6], a[10]))
     nb_licencies = sum(1 for e in employes if is_licencie(e))
     nb_actifs = len(employes) - nb_licencies
-        total_salaire = 0     for e in employes:         try:             v = str(e[5] or 0).replace(' ', '').replace(',', '.')             if v.lower() not in ('', 'none', 'null'):                 total_salaire += float(v)         except:             pass
+          total_salaire = 0
+    for e in employes:
+        try:
+            v = str(e[5] or 0).replace(' ', '').replace(',', '.')
+            if v.lower() not in ('', 'none', 'null'):
+                total_salaire += float(v)
+        except:
+            pass
     conn.close()
     return render_template_string(PAGE, employes=employes, total=len(employes), total_all=total_all, q=q, base_vie_filtre=base_vie_filtre, filtre_statut=filtre_statut, counts=counts, autres_bases=autres_bases, total_base=len(counts), total_salaire=total_salaire, nb_avert=nb_avert, total_avert=total_avert, total_appels=total_appels, nb_actifs=nb_actifs, nb_licencies=nb_licencies, nb_actifs_all=nb_actifs_all, nb_licencies_all=nb_licencies_all, nb_appels_valides=nb_appels_valides, nb_appels_expires=nb_appels_expires, is_licencie=is_licencie)
 
