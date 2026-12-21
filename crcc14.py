@@ -54,7 +54,6 @@ def init_db():
     for tbl, col in [("recruts","date_recrutement TEXT"),("recruts","cv TEXT"),("recruts","dossier TEXT"),("recruts","date_naissance TEXT"),("recruts","adresse TEXT"),("recruts","statut TEXT"),("bloc_notes","reponse TEXT"),("appels_offre","dossier TEXT"),("appels_offre","statut_annuel TEXT")]:
     try: conn.execute(f"ALTER TABLE {tbl} ADD COLUMN {col}")
         except: pass
-    except: pass
     conn.commit(); conn.close()
 
 init_db()
