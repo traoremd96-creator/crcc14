@@ -36,8 +36,9 @@ def init_db():
                  (id INTEGER PRIMARY KEY, nom_prenom TEXT, telephone TEXT, fonction TEXT,
                   date_avert TEXT, motif TEXT, gravite TEXT, observations TEXT, signature TEXT)''')
     conn.execute('''CREATE TABLE IF NOT EXISTS recruts
-                 (id INTEGER PRIMARY KEY, nom TEXT, prenom TEXT, telephone TEXT, poste_souhaite TEXT,
-                  base_vie TEXT, salaire_souhaite INTEGER, date_recrutement TEXT, statut TEXT, observations TEXT, photo TEXT, dossier TEXT)''')
+    (id INTEGER PRIMARY KEY, nom TEXT, prenom TEXT, telephone TEXT, poste_souhaite TEXT,
+    base_vie TEXT, salaire_souhaite INTEGER, experience TEXT, statut TEXT)''')
+         
     conn.execute('''CREATE TABLE IF NOT EXISTS bloc_notes
                  (id INTEGER PRIMARY KEY, nom_prenom TEXT, telephone TEXT, base_vie TEXT, type_note TEXT,
                   titre TEXT, message TEXT, date_note TEXT, statut TEXT, reponse TEXT)''')
