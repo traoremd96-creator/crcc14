@@ -738,6 +738,7 @@ def apercu_avert_one(id):
 def export_excel():
     if not is_admin(): return redirect('/login')
     base_vie_filtre = request.args.get('base_vie','').strip(); conn = sqlite3.connect('employes.db')
+    if base_vie_filtre: employes = conn.execute("SELECT nom, prenom, poste, matricule, base_vie, telephone, salaire, statut FROM employes WHERE base_vie=? ORDER BY nom", (base_vie_filtre,)).fetchall()   
     else: employes = conn.execute("SELECT nom, prenom, poste, matricule, base_vie, telephone, salaire, statut FROM employes ORDER BY nom").fetchall()
     nb_avert = {r[0]: r[1] for r in conn.execute("SELECT nom_prenom, COUNT(*) FROM avertissements GROUP BY nom_prenom").fetchall()}; conn.close()
     output = io.StringIO(); writer = csv.writer(output, delimiter=';'); writer.writerow(['Nom','Prenom','Poste','Matricule','Base Vie','Telephone','Salaire GNF','Statut','Nb Avertissements'])
