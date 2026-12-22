@@ -527,7 +527,7 @@ def index():
     nb_licencies_all = sum(1 for e in all_emp if is_licencie(e))
     nb_actifs_all = total_all - nb_licencies_all
     autres_bases = sorted([b for b in counts.keys() if b not in BASES])
-    query = "SELECT * FROM employes WHERE 1=1"; params = []
+    query = "SELECT id, nom, prenom, poste, telephone, salaire, base_vie, photo, dossier, matricule, statut, motif FROM employes WHERE 1=1"; params = []
     if base_vie_filtre:
         query += " AND base_vie = ?"; params.append(base_vie_filtre)
     if filtre_statut == 'Licencié':
@@ -749,7 +749,9 @@ def export_excel():
 def ajouter():
     if not is_admin(): return redirect('/login')
     if request.method == 'GET': return redirect('/')
-    photo = save_file(request.files.get('photo')); dossier = save_file(request.files.get('dossier')); bv = get_base_vie(request.form)
+    photo = save_file(reque
+                      
+    st.files.get('photo')); dossier = save_file(request.files.get('dossier')); bv = get_base_vie(request.form)
     if not bv: bv = 'Conakry'
     conn = sqlite3.connect('employes.db'); conn.execute("INSERT INTO employes (nom, prenom, poste, telephone, salaire, base_vie, photo, dossier, matricule, statut) VALUES (?,?,?,?,?,?,?,?,?,?)", (request.form['nom'], request.form['prenom'], request.form['poste'], request.form['telephone'], request.form['salaire'], bv, photo, dossier, generer_matricule(), '✅ Actif')); conn.commit(); conn.close(); return redirect('/')
 @app.route('/modifier/<int:id>', methods=['GET','POST'])
