@@ -389,8 +389,18 @@ table{width:100%; border-collapse:collapse} th{background:#0d47a1; color:white; 
 <div class="fiche"><div class="header"><h1>CRCC<span>14</span><div style="text-align:center; color:white; font-size:14px; margin-top:4px;">中国铁建 - 中铁十四局集团有限公司</div><p>Conakry - Guinée</p></div>
 <div class="titre">LISTE EMPLOYÉS — {{ total }} — ✅ {{ nb_actifs }} Actifs • 🔴 {{ nb_licencies }} Licenciés</div>
 <table><tr><th>N°</th><th>Nom</th><th>Fonction</th><th>Matricule</th><th>Base Vie</th><th>Téléphone</th><th>Salaire</th><th>Statut</th></tr>
-{% for e in employes %}{% set lic = is_licencie(e) %}<tr style="{% if lic %}background:#fee2e2; color:#991b1b{% endif %}"><td>{{ loop.index }}</td><td><b>{{ e[1] }} {{ e[2] }}</b></td><td>{{ e[3] }}</td><td>{{ e[9] or '-' }}</td><td>{{ e[6] }}</td><td>{{ e[4] }}</td><td>{{ e[5] }} GNF</td><td>{% if lic %}🔴 LICENCIÉ{% else %}✅ ACTIF{% endif %}</td></tr>{% endfor %}</table></div></body></html>
-'''
+{% for e in employes %}
+{% set nom_complet = e[1] + ' ' + e[2] %}
+<tr>
+<td>{% if e[7] %}<img src="/uploads/{{ e[7] }}" class="avatar">{% endif %} {{ nom_complet }}</td>
+<td>{{ e[3] }}</td>
+<td>{{ e[9] or '-' }}</td>
+<td>{{ e[6] or '-' }}</td>
+<td>{{ e[4] or '-' }}</td>
+<td>{{ e[5] or '-' }}</td>
+<td>{% if e[8] %}<a href="/uploads/{{ e[8] }}" target="_blank">Dossier</a>{% endif %}</td>
+</tr>
+{% endfor %}'''
 PAGE_RECRUTS = '''
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">''' + STYLE + '''</head><body>
 <div class="topbar no-print"><div class="logo">CRCC<span>14</span></div><a href="/logout" style="color:#90caf9; text-decoration:none; font-weight:700">Déconnexion</a></div>
@@ -728,7 +738,6 @@ def apercu_avert_one(id):
 def export_excel():
     if not is_admin(): return redirect('/login')
     base_vie_filtre = request.args.get('base_vie','').strip(); conn = sqlite3.connect('employes.db')
-    if base_vie_filtre: employes = conn.execute("SELECT nom, prenom, poste, matricule, base_vie, telephone, salaire, statut FROM employes WHERE base_vie=? ORDER BY nom", (base_vie_filtre,)).fetchall()
     else: employes = conn.execute("SELECT nom, prenom, poste, matricule, base_vie, telephone, salaire, statut FROM employes ORDER BY nom").fetchall()
     nb_avert = {r[0]: r[1] for r in conn.execute("SELECT nom_prenom, COUNT(*) FROM avertissements GROUP BY nom_prenom").fetchall()}; conn.close()
     output = io.StringIO(); writer = csv.writer(output, delimiter=';'); writer.writerow(['Nom','Prenom','Poste','Matricule','Base Vie','Telephone','Salaire GNF','Statut','Nb Avertissements'])
@@ -803,9 +812,7 @@ def liste_administration():
     rows = conn.execute('SELECT nom, prenom, fonction, telephone, photo, dossier, statut FROM employes').fetchall()
     conn.close()
     html = '<h2>Liste Administration</h2><table border=1><tr><th>Nom</th><th>Prenom</th><th>Fonction</th><th>Telephone</th><th>Photo</th><th>Dossiers</th><th>Statut</th></tr>'
-    for r in rows:
-        html += f"<tr><td>{r['nom']}</td><td>{r['prenom']}</td><td>{r['fonction']}</td><td>{r['telephone']}</td><td>{r['photo']}</td><td>{r['dossier']}</td><td>{r['statut']}</td></tr>"
-    html += '</table>'
+    for r in rows:html += '</table>'
     return html
 if __name__ == '__main__':
     import os
