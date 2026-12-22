@@ -212,7 +212,7 @@ NAV = '''
 # ===== PAGE EMPLOYÉS =====
 PAGE = '''
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">''' + STYLE + '''</head><body>
-<div class="topbar no-print"><div class="logo">CRCC<span>14</span></div><div>👤 Admin &nbsp; <a href="/logout" style="color:#90caf9; text-decoration:none; font-weight:700">Déconnexion</a></div></div>
+<div class="topbar no-print"><div class="logo"  style="margin:0 auto; text-align:center;">CRCC<span>14</span></div><div>👤 Admin &nbsp; <a href="/logout" style="color:#90caf9; text-decoration:none; font-weight:700">Déconnexion</a></div></div>
 ''' + NAV + '''
 <div class="container"><div class="hero no-print"><div><h1>Gestion des Employés<div style="text-align:center; color:white; font-size:14px; margin-top:4px;">中国铁建 - 中铁十四局集团有限公司</div><p>Feredou • Kiridou • Dubreka • Boffa • Dobhali • Kourakoto • Conakry</p></div><div style="background:white; color:#0d47a1; padding:8px 14px; border-radius:100px; font-weight:800">{{ total }} Employés • ✅ {{ nb_actifs }} Actifs • 🔴 {{ nb_licencies }} Licenciés • 📢 {{ total_appels }} Appels d'Offre</div></div>
 <div class="kpis no-print"><div class="kpi"><b>{{ total }}</b><p>👷 Employés</p></div><div class="kpi" style="border-top-color:#16a34a"><b style="color:#16a34a">✅ {{ nb_actifs }}</b><p>Actifs</p></div><div class="kpi" style="border-top-color:#dc2626"><b style="color:#dc2626">🔴 {{ nb_licencies }}</b><p>Licenciés</p></div><div class="kpi" style="border-top-color:#7c3aed"><b style="color:#6d28d9">📢 {{ nb_appels_valides }} Valides / {{ nb_appels_expires }} Expirés</b><p>Appels d'Offre</p></div></div>
