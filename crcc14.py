@@ -358,7 +358,7 @@ PAGE_APERCU_APPEL_ONE = '''
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>Aperçu - Appel d'Offre - {{ a[1] }}</title><style>
 ''' + PRINT_PORTRAIT + '''
 body{font-family:Arial; margin:0; background:#eef3fb} .fiche{max-width:750px; margin:20px auto; background:white; padding:16px 20px; border:2px solid #000}
-.header{text-align:center; border-bottom:3px solid #7c3aed; padding-bottom:6px} .header h1{margin:0; font-size:24px; color:#0d47a1} .header h1 span{color:#7c3aed} .header p{margin:2px 0; font-size:11px}
+.header{text-align:center; border-bottom:3px solid #7c3aed; padding-bottom:6px} .header h1{margin:0; text-align:center; font-size:24px; color:#0d47a1} .header h1 span{color:#7c3aed} .header p{margin:2px 0; font-size:11px}
 .titre{text-align:center; background:#7c3aed; color:white; padding:8px; font-size:16px; font-weight:bold; margin:10px 0}
 table{width:100%; border-collapse:collapse} td{padding:7px 10px; border:1px solid #000; font-size:12.5px} td:first-child{font-weight:bold; background:#f5f3ff; width:32%}
 .valide-box{background:#dcfce7; border:2px solid #16a34a; padding:10px; text-align:center; margin:10px 0; font-weight:bold; color:#166534; font-size:14px}
